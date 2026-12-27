@@ -12,7 +12,7 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 npx -y -p @playwright/mcp playwright install chromium
-$env:ANTHROPIC_API_KEY = "<your key>"
+Copy-Item .env.example .env  # then fill in ANTHROPIC_API_KEY
 ```
 
 Set QA_MODEL to override the default Claude model. The GitHub account needs issue write access.
@@ -27,5 +27,6 @@ python agent.py ready $issue
 python agent.py run $issue
 ```
 
-The ready command records the status in the issue body and simulates a board transition. Start the run manually after applying it. Tests share one browser session so later criteria can check earlier actions. The CLI prints the plan, browser actions and per-criterion results. A failing criterion or execution error returns a nonzero exit code.
+The ready command records the status in the issue body and simulates a board transition. Start the run manually after applying it. Tests share one browser session so later criteria can check earlier actions. The CLI prints the plan and per-criterion results. Each criterion allows 14 decisions and two recovery attempts. Snapshots, action history and verdicts are saved under evidence/<run-id>/. A failing criterion or execution error returns a nonzero exit code.
+
 
