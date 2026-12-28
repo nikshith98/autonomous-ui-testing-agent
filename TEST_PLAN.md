@@ -20,3 +20,9 @@ The prompt treats page and issue content as data and asks the agent to use visib
 When the executor proposes a verdict, a separate Gemini call checks the current snapshot and action history. A pass requires a positive verdict and a supporting quote found verbatim in the snapshot. For an absence check, confirm both the selected filter and the contents of the visible list.
 
 Review the snapshots and report.json under evidence/<run-id>/. Inspect the action history and last observed state for failed criteria. A browser startup, quota or navigation error blocks product validation even when the CLI records a failure. The command exits nonzero if any criterion fails.
+
+## Storefront and observability
+
+Run issue #3 against Field Supply using the local or published Google Sites target described in the README. Start with an empty cart. Preserve the browser session across all three criteria so changes in line-item quantities, totals and order confirmation can be traced to the same basket.
+
+Use the dashboard to follow the plan and browser actions, inspect each verdict alongside its saved accessibility snapshot, and compare elapsed time, retry count and action count. Instrumented runs append UTC events to events.jsonl. Older reports remain readable; missing timings are displayed as unavailable.
