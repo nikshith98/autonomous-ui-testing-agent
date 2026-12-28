@@ -1,6 +1,6 @@
 # Autonomous UI testing agent
 
-LangGraph reads a GitHub issue marked **Ready for QA**, asks Claude to plan tests, then executes them against the public Playwright TodoMVC demo in an isolated Chromium session. Playwright MCP supplies accessibility snapshots and element references.
+LangGraph reads a GitHub issue marked **Ready for QA**, asks Gemini to plan tests, then executes them against the public Playwright TodoMVC demo in an isolated Chromium session. Playwright MCP supplies accessibility snapshots and element references.
 
 ## Setup (PowerShell)
 
@@ -12,10 +12,10 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 npx -y -p @playwright/mcp playwright install chromium
-Copy-Item .env.example .env  # then fill in ANTHROPIC_API_KEY
+Copy-Item .env.example .env  # then fill in GOOGLE_API_KEY
 ```
 
-Set QA_MODEL to override the default Claude model. The GitHub account needs issue write access.
+Set QA_MODEL to override the default Gemini model. The GitHub account needs issue write access.
 
 ## Run
 

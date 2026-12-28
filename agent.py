@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Literal, TypedDict
 from urllib.parse import urlsplit
 
-from langchain_anthropic import ChatAnthropic
+from langchain_google_genai import ChatGoogleGenerativeAI
 from langgraph.graph import END, START, StateGraph
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
@@ -73,9 +73,9 @@ class State(TypedDict, total=False):
 
 async def execute(issue):
     load_dotenv(Path(__file__).with_name(".env"))
-    if not os.getenv("ANTHROPIC_API_KEY"):
-        raise SystemExit("Set ANTHROPIC_API_KEY in .env before running the agent.")
-    model = ChatAnthropic(model=os.getenv("QA_MODEL", "claude-sonnet-4-5"), max_tokens=2048, max_retries=1, timeout=60)
+    if not os.getenv("GOOGLE_API_KEY"):
+        raise SystemExit("Set GOOGLE_API_KEY in .env before running the agent.")
+    model = ChatGoogleGenerativeAI(model=os.getenv("QA_MODEL", "gemini-3.1-flash-lite"), vertexai=False, max_output_tokens=2048, max_retries=1, timeout=60)
     origin = "https://" + urlsplit(TARGET).netloc
     server = StdioServerParameters(command=shutil.which("npx") or "npx",
         args=["-y", "@playwright/mcp", "--headless", "--isolated", "--browser", "chromium",
