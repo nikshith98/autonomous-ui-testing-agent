@@ -7,7 +7,7 @@ Exercise the add, complete and filter flow on the public Playwright TodoMVC demo
 ## Execution
 
 1. Create an issue with a user story and observable acceptance criteria. The ready command adds the simulated Ready for QA marker to its body.
-2. Run `python agent.py run 2`. LangGraph reads the issue through GitHub CLI and checks for the ready marker or label.
+2. The local ready transition starts execution. In GitHub, applying the RFQA label starts the hosted workflow. Use `python agent.py run 2` for a manual rerun. LangGraph reads the issue through GitHub CLI and checks for the ready marker or label.
 3. Gemini generates a structured plan with one procedure and expected result per criterion. Compare the generated plan to the coverage table when reviewing a run.
 4. Playwright MCP opens the target. At each decision Gemini receives the procedure, latest accessibility snapshot and action history. It selects a visible element by its role or name and uses its current reference to click or type. Keyboard actions operate on the focused control.
 

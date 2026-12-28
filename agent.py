@@ -31,13 +31,14 @@ def github(*args):
 
 
 def mark_ready(issue):
-    data = json.loads(github("issue", "view", issue, "--json", "body"))
-    if MARKER in data["body"].splitlines():
-        return
+    data = json.loads(github("issue", "view", issue, "--json", "body,labels"))
+    if MARKER in data["body"].splitlines() or any(label["name"] in (READY, "RFQA") for label in data["labels"]):
+        return False
     with TemporaryDirectory() as directory:
         path = Path(directory) / "issue.md"
         path.write_text(data["body"].rstrip() + "\n\n" + MARKER + "\n**Status:** Ready for QA\n", encoding="utf-8")
         print(github("issue", "edit", issue, "--body-file", str(path)))
+    return True
 
 
 class Step(BaseModel):
@@ -80,7 +81,7 @@ async def execute(issue, target=TARGET, embed_origins=()):
         embed = urlsplit(origin)
         if embed.scheme != 'https' or not embed.hostname or embed.username or embed.password or embed.path not in ('', '/') or embed.query or embed.fragment or '*' in origin or ';' in origin:
             raise ValueError('Provide an exact HTTPS embed origin.')
-    folder = Path("evidence") / uuid4().hex
+    folder = Path(os.getenv("QA_EVIDENCE_DIR", "evidence")) / uuid4().hex
     folder.mkdir(parents=True)
     def emit(event, **fields):
         entry = dict(time=datetime.now(timezone.utc).isoformat(), event=event, **fields)
@@ -120,7 +121,7 @@ async def execute_graph(issue, target, folder, emit, embed_origins):
         def ingest(state):
             emit("Reading issue")
             data = json.loads(github("issue", "view", state["issue"], "--json", "body,labels"))
-            if MARKER not in data["body"].splitlines() and READY not in [x["name"] for x in data["labels"]]:
+            if MARKER not in data["body"].splitlines() and not any(x["name"] in (READY, "RFQA") for x in data["labels"]):
                 raise ValueError("Issue must be marked Ready for QA")
             return {"body": data["body"]}
 
@@ -248,14 +249,15 @@ if __name__ == "__main__":
     for name in ("ready", "run"):
         command = commands.add_parser(name)
         command.add_argument("issue")
-        if name == "run":
-            command.add_argument("--target", default=TARGET)
-            command.add_argument("--embed-origin", action="append", default=[])
+        command.add_argument("--target", default=TARGET)
+        command.add_argument("--embed-origin", action="append", default=[])
     args = parser.parse_args()
     if args.command == "create":
         print(github("issue", "create", "--title", args.title, "--body-file", args.body_file))
     elif args.command == "ready":
-        mark_ready(args.issue)
+        if mark_ready(args.issue):
+            raise SystemExit(0 if asyncio.run(execute(args.issue, args.target, args.embed_origin)) else 1)
+        print("Already Ready for QA. Use run for an explicit rerun.")
     else:
         raise SystemExit(0 if asyncio.run(execute(args.issue, args.target, args.embed_origin)) else 1)
 

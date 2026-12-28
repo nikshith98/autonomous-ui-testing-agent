@@ -24,10 +24,9 @@ Edit issue.md to describe the story and observable acceptance criteria. Use an e
 ```powershell
 $issue = python agent.py create --title "Track active and completed todos" --body-file issue.md
 python agent.py ready $issue
-python agent.py run $issue
 ```
 
-The ready command records the status in the issue body and simulates a board transition. Start the run manually after applying it. Tests share one browser session so later criteria can check earlier actions. The CLI prints the plan and per-criterion results. Each criterion allows 14 decisions and two recovery attempts. Snapshots, action history and verdicts are saved under evidence/<run-id>/. A failing criterion or execution error returns a nonzero exit code.
+The ready command records the status in the issue body and simulates a board transition. Moving a new issue to ready starts the local agent immediately. Repeating ready on an already-ready issue skips execution. Use `python agent.py run ISSUE` for an explicit rerun. For a different app, pass `--target URL` to ready. Tests share one browser session so later criteria can check earlier actions. The CLI prints the plan and per-criterion results. Each criterion allows 14 decisions and two recovery attempts. Snapshots, action history and verdicts are saved under evidence/<run-id>/. A failing criterion or execution error returns a nonzero exit code.
 
 
 
@@ -40,3 +39,9 @@ Serve the demo shop in another terminal with `python -m http.server 8765 --bind 
 ### Publish the shop in Google Sites
 
 Create a blank Google Site. Under **Insert → Embed → Embed code**, paste the contents of [storefront/index.html](storefront/index.html). Select **Next → Insert**, size the embed so the cart is visible, then **Publish** and allow access from a signed-out browser. Run the same issue with the published URL as `--target`. Google Sites may load the shop in a separate iframe origin; allow the exact embed origin with `--embed-origin https://your-embed-host` if needed. [Google Sites embed instructions](https://support.google.com/sites/answer/90569)
+
+## Trigger from GitHub
+
+Create an issue with a user story and a list of acceptance criteria. In GitHub, add the **RFQA** or **Ready for QA** label to simulate moving the issue into the QA column. The label event starts the RFQA workflow on the default branch. Reapplying the label after removing it starts another run.
+
+Set the repository Actions secret `GOOGLE_API_KEY`. By default the runner tests TodoMVC. To test Field Supply, apply the `storefront` label before RFQA; the runner serves the demo itself. For a hosted target, set the repository Actions variable `QA_TARGET_URL`. Each workflow run uploads its evidence, including failed verdicts.

@@ -1,0 +1,51 @@
+name: RFQA browser tests
+run-name: RFQA issue ${{ github.event.issue.number }}
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: read
+  issues: read
+
+concurrency:
+  group: rfqa-issue-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    if: github.event.label.name == 'RFQA' || github.event.label.name == 'Ready for QA'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install -r requirements.txt
+      - run: npx -y @playwright/mcp install-browser chrome-for-testing
+      - name: Execute acceptance criteria
+        env:
+          QA_EVIDENCE_DIR: current-evidence
+          GH_TOKEN: ${{ github.token }}
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          ISSUE: ${{ github.event.issue.number }}
+          STOREFRONT: ${{ contains(github.event.issue.labels.*.name, 'storefront') }}
+          QA_TARGET_URL: ${{ vars.QA_TARGET_URL }}
+        run: |
+          if [[ "$STOREFRONT" == "true" ]]; then
+            python -m http.server 8765 --bind 127.0.0.1 --directory storefront &
+            QA_TARGET_URL=http://127.0.0.1:8765
+            curl --retry 5 --retry-connrefused --fail --silent "$QA_TARGET_URL" >/dev/null
+          fi
+          python agent.py run "$ISSUE" --target "${QA_TARGET_URL:-https://demo.playwright.dev/todomvc/}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rfqa-issue-${{ github.event.issue.number }}-${{ github.run_id }}
+          path: current-evidence/
