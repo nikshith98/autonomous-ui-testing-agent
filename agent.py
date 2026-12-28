@@ -147,7 +147,7 @@ async def execute(issue):
                             f"{verdict.reason} Next: {verdict.next_action}" if grounded else
                             f"No verifiable snapshot quote for {step.expected}. Inspect {artifact}.")
                         break
-                    args = {"element": decision.element, "ref": decision.ref}
+                    args = {"element": decision.element, "target": decision.ref}
                     if decision.action == "type":
                         args["text"] = decision.value
                     elif decision.action == "press_key":

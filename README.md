@@ -11,7 +11,7 @@ gh auth login
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-npx -y -p @playwright/mcp playwright install chromium
+npx -y @playwright/mcp install-browser chrome-for-testing
 Copy-Item .env.example .env  # then fill in GOOGLE_API_KEY
 ```
 
