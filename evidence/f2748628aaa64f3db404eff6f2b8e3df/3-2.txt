@@ -1,0 +1,28 @@
+### Page
+- Page URL: http://127.0.0.1:8765/
+- Page Title: Field Supply • Demo shop
+### Snapshot r6
+```yaml
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - heading "Field Supply" [level=1] [ref=e3]
+    - generic [ref=e4]: Demo shop · USD
+  - main [ref=e5]:
+    - heading "Trail essentials" [level=2] [ref=e6]
+    - generic [ref=e7]:
+      - article [ref=e8]:
+        - text: Trail mug · $18
+        - button "Add Trail mug" [ref=e9] [cursor=pointer]
+      - article [ref=e10]:
+        - text: Field notebook · $12
+        - button "Add Field notebook" [ref=e11] [cursor=pointer]
+      - article [ref=e12]:
+        - text: Canvas tote · $24
+        - button "Add Canvas tote" [ref=e13] [cursor=pointer]
+    - region "Shopping cart" [ref=e14]:
+      - heading "Shopping cart" [level=2] [ref=e15]
+      - list
+      - paragraph [ref=e16]: "Total: $0"
+      - button "Place demo order" [disabled] [ref=e17] [cursor=pointer]
+    - status [ref=e31]: "Demo order confirmed. Total: $30"
+```
