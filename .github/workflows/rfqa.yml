@@ -35,15 +35,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
           ISSUE: ${{ github.event.issue.number }}
-          STOREFRONT: ${{ contains(github.event.issue.labels.*.name, 'storefront') }}
-          QA_TARGET_URL: ${{ vars.QA_TARGET_URL }}
-        run: |
-          if [[ "$STOREFRONT" == "true" ]]; then
-            python -m http.server 8765 --bind 127.0.0.1 --directory storefront &
-            QA_TARGET_URL=http://127.0.0.1:8765
-            curl --retry 5 --retry-connrefused --fail --silent "$QA_TARGET_URL" >/dev/null
-          fi
-          python agent.py run "$ISSUE" --target "${QA_TARGET_URL:-https://demo.playwright.dev/todomvc/}"
+        run: python agent.py run "$ISSUE"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

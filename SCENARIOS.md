@@ -1,19 +1,13 @@
-# Functional scenarios
+# SauceDemo functional scenarios
 
-[GitHub issue #2](https://github.com/nikshith98/autonomous-ui-testing-agent/issues/2) tracks the story of a TodoMVC user adding and completing a task to see what remains. Run the rows in order in one fresh browser session.
+Run the shopper story in [GitHub issue #4](https://github.com/nikshith98/autonomous-ui-testing-agent/issues/4) from a fresh session at https://www.saucedemo.com/. Use the public demo credentials and checkout details in that issue. Each row continues from the preceding state.
 
-| Scenario | Issue acceptance criterion (verbatim) | Actions | Required evidence |
-| --- | --- | --- | --- |
-| AC1 · Add an active task | After adding "Buy apples", the Active filter shows "Buy apples". | Enter the task, press Enter, then select Active. | Active view is selected and its list contains the unchecked task. |
-| AC2 · Complete the task | After marking "Buy apples" complete, the Completed filter shows "Buy apples". | Mark the AC1 task complete, then select Completed. | Completed view is selected and its list contains the checked task. |
-| AC3 · Exclude completed tasks | After switching back to Active, "Buy apples" is absent. | From the verified Completed view, select Active. | Active view is selected and its list excludes the task seen in AC2. |
-
-## Field Supply checkout
-
-[Issue #3](https://github.com/nikshith98/autonomous-ui-testing-agent/issues/3) exercises the same shop locally or inside its published Google Sites embed.
-
-| Criterion | Shopper action | Expected browser evidence |
+| Issue AC | Action | Evidence required for a pass |
 | --- | --- | --- |
-| AC1 | Add two Trail mugs and one Field notebook. | Cart shows both quantities and a $48 total. |
-| AC2 | Remove one Trail mug. | Cart shows one of each item and a $30 total. |
-| AC3 | Place the demo order. | Confirmation includes $30, the basket is empty, and checkout is disabled. |
+| AC1 | Submit the empty login form. | Login form remains visible alongside the username-required error. |
+| AC2 | Sign in as standard_user. | Products inventory displays the Backpack and Bike Light. |
+| AC3 | Add the Backpack and Bike Light, then open the cart. | Both line items have quantity 1 and the cart badge reads 2. |
+| AC4 | Remove the Bike Light once. | The Backpack remains, the Bike Light is absent from the cart and the badge reads 1. |
+| AC5 | Open checkout and continue with all customer fields empty. | The information form remains visible with a first-name-required error. |
+| AC6 | Enter Alex Tester and postal code 10001, then continue. | Overview lists only the Backpack and shows an item total of $29.99 before tax. |
+| AC7 | Select Finish. | The completion page thanks the shopper and offers Back Home. |
