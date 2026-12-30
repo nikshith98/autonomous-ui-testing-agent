@@ -63,10 +63,41 @@ class Decision(BaseModel):
 def single_removal(criterion, snapshot):
     """Resolve a requested one-unit removal from the current accessibility tree."""
     for name, ref in re.findall(r'button "Remove one ([^"]+)" \[ref=([^\]]+)\]', snapshot):
-        request = rf"\bremov(?:e|ing) (?:one|a single|1) {re.escape(name)}\b"
+        request = rf"\bremov(?:e|ing) (?:one|a single|1) {re.escape(name)}(?=\s+leaves\b|[.!]?\s*$)"
         if re.match(request, criterion.strip(), re.IGNORECASE):
             return Decision(action="click", ref=ref, element=f"Remove one {name}", value="", evidence="")
     return None
+
+
+def verify_cart_removal(criterion, before, after, product):
+    """Check quantities and total directly for a one-item removal with stated totals."""
+    expected = re.fullmatch(
+        r"Removing one .+? leaves (.+?) with a (\$[0-9]+(?:\.[0-9]{2})?) total\.?",
+        criterion.strip(), re.IGNORECASE)
+    if not expected:
+        return None
+    row = r"(?m)^\s*- text: (.+?) \u00d7 (\d+) \u00b7 \$[\d.]+$"
+    initial = dict(re.findall(row, before))
+    current = dict(re.findall(row, after))
+    wanted = {}
+    numbers = {"one": 1, "two": 2, "three": 3}
+    for item in expected[1].split(" and "):
+        count, _, noun = item.partition(" ")
+        matches = [name for name in initial if name.lower().endswith(noun.lower())]
+        if not noun or count not in numbers or len(matches) != 1:
+            return None
+        wanted[matches[0]] = str(numbers[count])
+    total = re.search(r'(?m)^.*paragraph[^\n]*"Total: (\$[\d.]+)"$', after)
+    if not total or product not in initial:
+        return None
+    quantities = {name: int(count) for name, count in initial.items()}
+    quantities[product] -= 1
+    observed = {name: int(count) for name, count in current.items()}
+    passed = (current == wanted and observed == {n:q for n,q in quantities.items() if q}
+              and total[1] == expected[2])
+    evidence = "\n".join(m.group().strip() for m in re.finditer(row, after))
+    reason = f"Observed {current} with total {total[1]}. Expected {wanted} with total {expected[2]}."
+    return passed, reason, evidence + "\n" + total.group().strip()
 
 
 class Verdict(BaseModel):
@@ -152,6 +183,7 @@ async def execute_graph(issue, target, folder, emit, embed_origins):
             emit("Testing", criterion=index)
             history = []
             removal_started = False
+            removal_snapshot = removal_product = None
             retries = 0
             previous = None
             artifact = None
@@ -169,6 +201,11 @@ async def execute_graph(issue, target, folder, emit, embed_origins):
                     previous = snapshot
                     context = json.dumps(dict(step=step.model_dump(), history=history, snapshot=snapshot))
                     removal = single_removal(step.criterion, snapshot)
+                    if removal_started:
+                        checked = verify_cart_removal(step.criterion, removal_snapshot, snapshot, removal_product)
+                        if checked is not None:
+                            passed, reason, quote = checked
+                            break
                     decision = removal
                     if not removal_started and decision is None:
                         decision = await model.with_structured_output(Decision).ainvoke([
@@ -211,6 +248,8 @@ async def execute_graph(issue, target, folder, emit, embed_origins):
                     emit("Browser action", criterion=index, action=decision.action, element=decision.element)
                     if removal:
                         # A timeout may occur after the click has already taken effect.
+                        removal_snapshot = snapshot
+                        removal_product = removal.element.removeprefix("Remove one ")
                         removal_started = True
                     await call(decision.action, **args)
                     history[-1]["outcome"] = "executed"
