@@ -45,3 +45,5 @@ Create a blank Google Site. Under **Insert → Embed → Embed code**, paste the
 Create an issue with a user story and a list of acceptance criteria. In GitHub, add the **RFQA** or **Ready for QA** label to simulate moving the issue into the QA column. The label event starts the RFQA workflow on the default branch. Reapplying the label after removing it starts another run.
 
 Set the repository Actions secret `GOOGLE_API_KEY`. By default the runner tests TodoMVC. To test Field Supply, apply the `storefront` label before RFQA; the runner serves the demo itself. For a hosted target, set the repository Actions variable `QA_TARGET_URL`. Each workflow run uploads its evidence, including failed verdicts.
+
+GitHub Actions posts the verdict and per-criterion results directly on the triggering issue. If setup or execution stops before scoring, the issue receives a Blocked verdict with the run logs.

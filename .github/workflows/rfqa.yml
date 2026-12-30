@@ -49,3 +49,29 @@ jobs:
         with:
           name: rfqa-issue-${{ github.event.issue.number }}-${{ github.run_id }}
           path: current-evidence/
+  verdict:
+    needs: test
+    if: always() && needs.test.result != 'skipped' && needs.test.result != 'cancelled'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: rfqa-issue-${{ github.event.issue.number }}-${{ github.run_id }}
+          path: current-evidence
+      - name: Post verdict to the triggering issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python3 scripts/issue_verdict.py > verdict.md
+          cat verdict.md >> "$GITHUB_STEP_SUMMARY"
+          gh issue comment "$ISSUE" --body-file verdict.md
