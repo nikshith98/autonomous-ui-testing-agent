@@ -1,47 +1,65 @@
 # Autonomous UI testing agent
 
-LangGraph reads a GitHub issue marked **Ready for QA**, asks Gemini to plan tests, then executes them against [SauceDemo](https://www.saucedemo.com/) in an isolated Chromium session. Playwright MCP supplies accessibility snapshots and element references.
+Move a GitHub issue to **Ready for QA (RFQA)** by applying the label. The agent reads its acceptance criteria, generates a test plan, drives Chromium against [SauceDemo](https://www.saucedemo.com/), and posts a verdict on the issue.
 
-## Setup (PowerShell)
+## Review an existing run
 
-Install Python 3.11+, Node.js 22+, and GitHub CLI. From this repository run:
+1. Open [issue #4](https://github.com/nikshith98/autonomous-ui-testing-agent/issues/4). Its seven criteria cover login validation, inventory, adding and removing products, checkout validation, the order subtotal, and confirmation.
+2. Follow the run link in a QA verdict comment, or select **RFQA issue 4** in [GitHub Actions](https://github.com/nikshith98/autonomous-ui-testing-agent/actions/workflows/rfqa.yml).
+3. In the run summary, download the evidence artifact and extract the ZIP. Open the run folder's `report.json` for criterion results and `screenshots.md` for clickable before/after images and passing-step evidence. Screenshot indexes are available for runs made after screenshot capture was added.
+
+For example, review **AC4** by comparing the cart immediately before and after removing the Bike Light. The after image should show the Backpack remaining and a badge of **1**. Compare that image with the agent's cited snapshot text and verdict. See the [scenario mapping](SCENARIOS.md) and [test strategy](TEST_PLAN.md).
+
+## Trigger a hosted run
+
+Set the repository Actions secret `GOOGLE_API_KEY` under **Settings → Secrets and variables → Actions**. Create an issue using the [sample user story and acceptance criteria](issue.md), then add the **RFQA** or **Ready for QA** label. The label event selects the issue automatically. To trigger it again, remove and reapply the label.
+
+GitHub Actions runs Chromium headlessly, uploads evidence and comments on the issue. A completed report lists each criterion as pass or fail. If execution stops before a report exists, the comment says **Blocked** and links to the logs.
+
+## Watch the browser locally
+
+From the cloned repository, use Python 3.12, Node.js 22 and GitHub CLI. In PowerShell:
 
 ```powershell
 gh auth login
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 npx -y @playwright/mcp install-browser chrome-for-testing
-Copy-Item .env.example .env  # then fill in GOOGLE_API_KEY
+Copy-Item .env.example .env
 ```
 
-Set QA_MODEL to override the default Gemini model. The GitHub account needs issue write access.
+Set `GOOGLE_API_KEY` in `.env`. Optionally set `QA_MODEL` to a Gemini model available to your key. Run the ready issue in a visible browser:
 
-## Run
+```powershell
+python agent.py run 4 --headed
+```
 
-Edit issue.md to describe the story and observable acceptance criteria. Use an existing issue number or create one:
+For a new local demonstration, the following commands create an issue, mark it ready in its body and start execution. They require issue write access.
 
 ```powershell
 $issue = python agent.py create --title "Verify SauceDemo login, cart and checkout" --body-file issue.md
-python agent.py ready $issue
+python agent.py ready $issue --headed
 ```
 
-The ready command records the status in the issue body and simulates a board transition. Moving a new issue to ready starts the local agent immediately. Repeating ready on an already-ready issue skips execution. Use `python agent.py run ISSUE` for an explicit rerun. For a different app, pass `--target URL` to ready. Tests share one browser session so later criteria can check earlier actions. The CLI prints the plan and per-criterion results. Each criterion allows 14 decisions and two recovery attempts. Snapshots, action history and verdicts are saved under evidence/<run-id>/. A failing criterion or execution error returns a nonzero exit code.
+## Follow actions and inspect evidence
 
+In a second terminal with the same virtual environment active, run:
 
+```powershell
+python -m streamlit run dashboard.py --server.address 127.0.0.1
+```
 
-## Dashboard
+Open the [local dashboard](http://127.0.0.1:8501), click **Refresh run list**, and select the run. **Agent activity** shows browser actions. **Traceability** pairs each decision snapshot with its screenshots. **Overview**, **Performance**, and **Logs** show verdicts, elapsed time, retries and event history. To review a hosted artifact here, extract its run folder under `evidence/`.
 
-Install requirements, then run `python -m streamlit run dashboard.py --server.address 127.0.0.1`. Open http://127.0.0.1:8501. Select a run in the sidebar. Its activity, acceptance results, metrics and logs refresh every three seconds. Use **Refresh run list** to discover new runs. Older report-only runs have no recorded elapsed time.
+| File inside `evidence/<run-id>/` | What to inspect |
+| --- | --- |
+| `screenshots.md` | Links to screenshots for each attempted click, text entry or key press, plus the observed frame for each passing criterion. |
+| `<criterion>-<turn>-before.png` and `-after.png` | The browser immediately before and after an attempted action. |
+| `<criterion>-<turn>.txt` and `.png` | The accessibility tree the agent used and the matching observed page. |
+| `report.json` | Per-criterion verdict, reason, evidence quote and action history. |
+| `events.jsonl` | Timestamped planning, actions, retries and verdicts. |
 
-## Trigger from GitHub
+LangGraph coordinates issue ingestion, planning and execution. Gemini chooses actions using the current accessibility tree. Playwright MCP clicks or types using the element's current reference. A separate verification call checks the expected result against numbered snapshot lines. Each criterion allows 14 decision iterations and up to two recovery attempts.
 
-Create an issue with a user story and a list of acceptance criteria. In GitHub, add the **RFQA** or **Ready for QA** label to simulate moving the issue into the QA column. The label event starts the RFQA workflow on the default branch. Reapplying the label after removing it starts another run.
-
-Set the repository Actions secret `GOOGLE_API_KEY`. Each run uses SauceDemo. Each workflow run uploads its evidence, including failed verdicts.
-
-GitHub Actions posts the verdict and per-criterion results directly on the triggering issue. If setup or execution stops before scoring, the issue receives a Blocked verdict with the run logs.
-
-For a visible local browser, run `python agent.py run 4 --headed`. In the dashboard, choose the run and open Traceability to review the screenshot beside each accessibility snapshot.
-
-Each browser run saves a screenshot before and after every attempted click, text entry and key press. Open `evidence/<run-id>/screenshots.md` for links to each action and each passing criterion. Hosted runs include the same index in the evidence artifact.
+When reviewing a failure, check the reason before attributing it to SauceDemo. A Gemini quota error (`429 RESOURCE_EXHAUSTED`) can exhaust retries and produce a failed criterion even though the application behavior remains unverified.
