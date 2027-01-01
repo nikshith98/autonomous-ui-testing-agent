@@ -43,3 +43,5 @@ Set the repository Actions secret `GOOGLE_API_KEY`. Each run uses SauceDemo. Eac
 GitHub Actions posts the verdict and per-criterion results directly on the triggering issue. If setup or execution stops before scoring, the issue receives a Blocked verdict with the run logs.
 
 For a visible local browser, run `python agent.py run 4 --headed`. In the dashboard, choose the run and open Traceability to review the screenshot beside each accessibility snapshot.
+
+Each browser run saves a screenshot before and after every attempted click, text entry and key press. Open `evidence/<run-id>/screenshots.md` for links to each action and each passing criterion. Hosted runs include the same index in the evidence artifact.

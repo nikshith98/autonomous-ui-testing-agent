@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from tempfile import TemporaryDirectory
 from uuid import uuid4
 from dotenv import load_dotenv
+from screenshot_index import write_index
 from pathlib import Path
 from typing import Literal, TypedDict
 from urllib.parse import urlsplit
@@ -114,6 +115,13 @@ async def execute_graph(issue, target, folder, emit, headed):
                 raise RuntimeError(content)
             return content
 
+        async def capture(path, index):
+            try:
+                await call("take_screenshot", filename=str(path.resolve()), type="png")
+            except Exception as error:
+                emit("Screenshot unavailable", criterion=index, file=path.name, error=str(error)[:200])
+            return path.name if path.is_file() else None
+
         def ingest(state):
             emit("Reading issue")
             data = json.loads(github("issue", "view", state["issue"], "--json", "body,labels"))
@@ -148,10 +156,7 @@ async def execute_graph(issue, target, folder, emit, headed):
                     snapshot = await call("snapshot")
                     artifact = folder / f"{index}-{turn}.txt"
                     artifact.write_text(snapshot, encoding="utf-8")
-                    try:
-                        await call("take_screenshot", filename=str(artifact.with_suffix(".png").resolve()), type="png")
-                    except (RuntimeError, TimeoutError) as error:
-                        emit("Screenshot unavailable", criterion=index, error=str(error)[:200])
+                    await capture(artifact.with_suffix(".png"), index)
                     emit("Snapshot", criterion=index, file=artifact.name)
                     if previous == snapshot and history and history[-1]["outcome"] == "executed":
                         raise RuntimeError("Action produced no observable change")
@@ -194,9 +199,15 @@ async def execute_graph(issue, target, folder, emit, headed):
                     if history and history[-1].get("failed_action") == action:
                         raise RuntimeError("Same failed action proposed again")
                     history.append(dict(**action, outcome="pending"))
-                    emit("Browser action", criterion=index, action=decision.action, element=decision.element)
-                    await call(decision.action, **args)
-                    history[-1]["outcome"] = "executed"
+                    before = await capture(folder / f"{index}-{turn}-before.png", index)
+                    emit("Browser action", criterion=index, action=decision.action, element=decision.element, before=before)
+                    entry = history[-1]
+                    entry["before"] = before
+                    try:
+                        await call(decision.action, **args)
+                        entry["outcome"] = "executed"
+                    finally:
+                        entry["after"] = await capture(folder / f"{index}-{turn}-after.png", index)
                 except Exception as error:
                     detail = str(error)[:500] or type(error).__name__
                     failed_action = None
@@ -228,6 +239,7 @@ async def execute_graph(issue, target, folder, emit, headed):
                     results.append(result)
                     emit("Verdict", criterion=index, passed=result["passed"], reason=result["reason"])
             (folder / "report.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
+            write_index(folder, results)
             return {"results": results}
 
         graph = StateGraph(State)

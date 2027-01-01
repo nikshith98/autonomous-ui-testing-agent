@@ -128,6 +128,10 @@ def panel():
                     frame = chosen.with_suffix(".png")
                     if frame.is_file():
                         st.image(str(frame), caption=f"Browser capture · {frame.stem}")
+                    for stage in ("before", "after"):
+                        image = chosen.with_name(f"{chosen.stem}-{stage}.png")
+                        if image.is_file():
+                            st.image(str(image), caption=f"{stage.capitalize()} action: {image.name}")
                     st.code(chosen.read_text(encoding="utf-8"), language=None)
     else:
         records = events or [dict(criterion=i, **a) for i,r in enumerate(report,1) for a in r.get("actions",[])]
