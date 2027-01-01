@@ -41,3 +41,5 @@ Create an issue with a user story and a list of acceptance criteria. In GitHub, 
 Set the repository Actions secret `GOOGLE_API_KEY`. Each run uses SauceDemo. Each workflow run uploads its evidence, including failed verdicts.
 
 GitHub Actions posts the verdict and per-criterion results directly on the triggering issue. If setup or execution stops before scoring, the issue receives a Blocked verdict with the run logs.
+
+For a visible local browser, run `python agent.py run 4 --headed`. In the dashboard, choose the run and open Traceability to review the screenshot beside each accessibility snapshot.

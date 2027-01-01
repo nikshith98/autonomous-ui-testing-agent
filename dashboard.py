@@ -125,6 +125,9 @@ def panel():
                 if paths:
                     chosen = st.selectbox("Snapshot", paths, index=len(paths)-1,
                                           format_func=lambda p:p.name, key=f"{folder.name}-{i}")
+                    frame = chosen.with_suffix(".png")
+                    if frame.is_file():
+                        st.image(str(frame), caption=f"Browser capture · {frame.stem}")
                     st.code(chosen.read_text(encoding="utf-8"), language=None)
     else:
         records = events or [dict(criterion=i, **a) for i,r in enumerate(report,1) for a in r.get("actions",[])]
