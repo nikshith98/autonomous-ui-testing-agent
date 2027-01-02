@@ -63,3 +63,9 @@ Open the [local dashboard](http://127.0.0.1:8501), click **Refresh run list**, a
 LangGraph coordinates issue ingestion, planning and execution. Gemini chooses actions using the current accessibility tree. Playwright MCP clicks or types using the element's current reference. A separate verification call checks the expected result against numbered snapshot lines. Each criterion allows 14 decision iterations and up to two recovery attempts.
 
 When reviewing a failure, check the reason before attributing it to SauceDemo. A Gemini quota error (`429 RESOURCE_EXHAUSTED`) can exhaust retries and produce a failed criterion even though the application behavior remains unverified.
+
+## Windows startup errors
+
+For `FileNotFoundError: [WinError 2]`, activate the project virtual environment and run `python agent.py doctor` from the repository root. It prints the paths Python can use for GitHub CLI, Node.js and npx, or names the first missing command. Follow its install hint, reopen PowerShell (or restart the IDE), reactivate the environment and run doctor again. On Windows the agent launches `npx.cmd`.
+
+If doctor finds all three commands and Playwright reports a missing browser executable, run `npx.cmd -y @playwright/mcp install-browser chrome-for-testing` from the same account. For other missing files, the filename and last lines of the traceback identify which component needs attention.

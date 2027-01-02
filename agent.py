@@ -27,8 +27,21 @@ TARGET = "https://www.saucedemo.com/"
 MARKER = "<!-- qa-state: ready -->"
 
 
+def executable(name):
+    command = "npx.cmd" if os.name == "nt" and name == "npx" else name
+    path = shutil.which(command)
+    if path:
+        return path
+    package = "GitHub CLI" if name == "gh" else "Node.js (including npm and npx)"
+    hint = ""
+    if os.name == "nt":
+        package_id = "GitHub.cli" if name == "gh" else "OpenJS.NodeJS.LTS"
+        hint = f" Run 'winget install --id {package_id} -e', then reopen your terminal or IDE."
+    raise SystemExit(f"Cannot find {command} on PATH. Install {package}.{hint}")
+
+
 def github(*args):
-    return subprocess.check_output(["gh", *args], text=True).strip()
+    return subprocess.check_output([executable("gh"), *args], text=True).strip()
 
 
 def mark_ready(issue):
@@ -75,6 +88,8 @@ class State(TypedDict, total=False):
 
 
 async def execute(issue, target=TARGET, headed=False):
+    for dependency in ("gh", "node", "npx"):
+        executable(dependency)
     address = urlsplit(target)
     if address.scheme not in ("https", "http") or not address.hostname or address.username or address.password:
         raise ValueError("Provide an HTTP(S) target URL without credentials.")
@@ -102,7 +117,7 @@ async def execute_graph(issue, target, folder, emit, headed):
     emit("Agent configured", model=model_name, framework="LangGraph", browser="Playwright MCP / Chromium")
     model = ChatGoogleGenerativeAI(model=model_name, vertexai=False, max_output_tokens=2048, max_retries=1, timeout=60)
     origin = urlsplit(target)._replace(path="", query="", fragment="").geturl()
-    server = StdioServerParameters(command=shutil.which("npx") or "npx",
+    server = StdioServerParameters(command=executable("npx"),
         args=["-y", "@playwright/mcp", *([] if headed else ["--headless"]), "--output-dir", str(folder.resolve()), "--isolated", "--browser", "chromium",
               "--allowed-origins", origin])
     async with stdio_client(server) as (reader, writer), ClientSession(reader, writer) as browser:
@@ -255,6 +270,7 @@ async def execute_graph(issue, target, folder, emit, headed):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("doctor", help="Check external commands visible to this Python process")
     create = commands.add_parser("create")
     create.add_argument("--title", default="Verify SauceDemo login, cart and checkout")
     create.add_argument("--body-file", default="issue.md")
@@ -264,7 +280,10 @@ if __name__ == "__main__":
         command.add_argument("--headed", action="store_true", help="Show the live Chromium window")
         command.add_argument("--target", default=TARGET)
     args = parser.parse_args()
-    if args.command == "create":
+    if args.command == "doctor":
+        for dependency in ("gh", "node", "npx"):
+            print(f"{dependency}: {executable(dependency)}")
+    elif args.command == "create":
         print(github("issue", "create", "--title", args.title, "--body-file", args.body_file))
     elif args.command == "ready":
         if mark_ready(args.issue):
