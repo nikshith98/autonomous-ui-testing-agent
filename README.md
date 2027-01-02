@@ -18,10 +18,9 @@ GitHub Actions runs Chromium headlessly, uploads evidence and comments on the is
 
 ## Watch the browser locally
 
-From the cloned repository, use Python 3.12, Node.js 22 and GitHub CLI. In PowerShell:
+From the cloned repository, use Python 3.12, Node.js 22. In PowerShell:
 
 ```powershell
-gh auth login
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
@@ -29,11 +28,13 @@ npx -y @playwright/mcp install-browser chrome-for-testing
 Copy-Item .env.example .env
 ```
 
-Set `GOOGLE_API_KEY` in `.env`. Optionally set `QA_MODEL` to a Gemini model available to your key. Run the ready issue in a visible browser:
+Set `GOOGLE_API_KEY` in `.env`. Optionally set `QA_MODEL` to a Gemini model available to your key. To run the bundled SauceDemo criteria in a visible browser without GitHub CLI, use:
 
 ```powershell
-python agent.py run 4 --headed
+python agent.py run --issue-file issue.md --headed
 ```
+
+To read the live issue instead, install GitHub CLI, run `gh auth login`, then `python agent.py run 4 --headed`. The file-based run reads the checked-out criteria directly and skips the GitHub label check.
 
 For a new local demonstration, the following commands create an issue, mark it ready in its body and start execution. They require issue write access.
 
@@ -66,6 +67,6 @@ When reviewing a failure, check the reason before attributing it to SauceDemo. A
 
 ## Windows startup errors
 
-For `FileNotFoundError: [WinError 2]`, activate the project virtual environment and run `python agent.py doctor` from the repository root. It prints the paths Python can use for GitHub CLI, Node.js and npx, or names the first missing command. Follow its install hint, reopen PowerShell (or restart the IDE), reactivate the environment and run doctor again. On Windows the agent launches `npx.cmd`.
+For `FileNotFoundError: [WinError 2]`, activate the project virtual environment and run `python agent.py doctor` from the repository root. It prints the paths Python can use for Node.js and npx, plus the optional GitHub CLI status, or names the first missing command. Follow its install hint, reopen PowerShell (or restart the IDE), reactivate the environment and run doctor again. On Windows the agent launches `npx.cmd`.
 
-If doctor finds all three commands and Playwright reports a missing browser executable, run `npx.cmd -y @playwright/mcp install-browser chrome-for-testing` from the same account. For other missing files, the filename and last lines of the traceback identify which component needs attention.
+If doctor finds Node.js and npx and Playwright reports a missing browser executable, run `npx.cmd -y @playwright/mcp install-browser chrome-for-testing` from the same account. For other missing files, the filename and last lines of the traceback identify which component needs attention.

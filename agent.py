@@ -87,9 +87,11 @@ class State(TypedDict, total=False):
     results: list[dict]
 
 
-async def execute(issue, target=TARGET, headed=False):
-    for dependency in ("gh", "node", "npx"):
+async def execute(issue, target=TARGET, headed=False, issue_file=None):
+    for dependency in ("node", "npx"):
         executable(dependency)
+    if issue_file is None:
+        executable("gh")
     address = urlsplit(target)
     if address.scheme not in ("https", "http") or not address.hostname or address.username or address.password:
         raise ValueError("Provide an HTTP(S) target URL without credentials.")
@@ -101,7 +103,7 @@ async def execute(issue, target=TARGET, headed=False):
             stream.write(json.dumps(entry) + "\n")
     emit("Started", issue=issue, target=target)
     try:
-        passed = await execute_graph(issue, target, folder, emit, headed)
+        passed = await execute_graph(issue, target, folder, emit, headed, issue_file)
     except BaseException as error:
         emit("Stopped", error=type(error).__name__)
         raise
@@ -109,7 +111,7 @@ async def execute(issue, target=TARGET, headed=False):
     return passed
 
 
-async def execute_graph(issue, target, folder, emit, headed):
+async def execute_graph(issue, target, folder, emit, headed, issue_file):
     load_dotenv(Path(__file__).with_name(".env"))
     if not os.getenv("GOOGLE_API_KEY"):
         raise SystemExit("Set GOOGLE_API_KEY in .env before running the agent.")
@@ -138,6 +140,9 @@ async def execute_graph(issue, target, folder, emit, headed):
             return path.name if path.is_file() else None
 
         def ingest(state):
+            if issue_file is not None:
+                emit("Reading local issue", file=issue_file.name)
+                return {"body": issue_file.read_text(encoding="utf-8-sig")}
             emit("Reading issue")
             data = json.loads(github("issue", "view", state["issue"], "--json", "body,labels"))
             if MARKER not in data["body"].splitlines() and not any(x["name"] in (READY, "RFQA") for x in data["labels"]):
@@ -276,13 +281,19 @@ if __name__ == "__main__":
     create.add_argument("--body-file", default="issue.md")
     for name in ("ready", "run"):
         command = commands.add_parser(name)
-        command.add_argument("issue")
+        if name == "run":
+            source = command.add_mutually_exclusive_group(required=True)
+            source.add_argument("issue", nargs="?")
+            source.add_argument("--issue-file", type=Path, help="Run a local issue description without GitHub CLI")
+        else:
+            command.add_argument("issue")
         command.add_argument("--headed", action="store_true", help="Show the live Chromium window")
         command.add_argument("--target", default=TARGET)
     args = parser.parse_args()
     if args.command == "doctor":
-        for dependency in ("gh", "node", "npx"):
+        for dependency in ("node", "npx"):
             print(f"{dependency}: {executable(dependency)}")
+        print("gh (live GitHub issues only):", shutil.which("gh") or "not installed")
     elif args.command == "create":
         print(github("issue", "create", "--title", args.title, "--body-file", args.body_file))
     elif args.command == "ready":
@@ -290,6 +301,6 @@ if __name__ == "__main__":
             raise SystemExit(0 if asyncio.run(execute(args.issue, args.target, args.headed)) else 1)
         print("Already Ready for QA. Use run for an explicit rerun.")
     else:
-        raise SystemExit(0 if asyncio.run(execute(args.issue, args.target, args.headed)) else 1)
+        raise SystemExit(0 if asyncio.run(execute(args.issue or args.issue_file.name, args.target, args.headed, args.issue_file)) else 1)
 
 
