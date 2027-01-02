@@ -2,7 +2,10 @@
 import json
 import os
 from pathlib import Path
-from scripts import verdict_status as scoring
+if __package__:
+    from . import verdict_status as scoring
+else:
+    import verdict_status as scoring
 
 
 def format_verdict(folder, run_url):
