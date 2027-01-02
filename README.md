@@ -4,6 +4,8 @@ Move a GitHub issue to **Ready for QA (RFQA)** by applying the label. The agent 
 
 ## Review an existing run
 
+Open the [committed submission evidence](evidence/README.md) to review the successful hosted run (7/7), per-criterion verdicts, and screenshots from the local runs directly on GitHub. No local setup or artifact download is required.
+
 1. Open [issue #4](https://github.com/nikshith98/autonomous-ui-testing-agent/issues/4). Its seven criteria cover login validation, inventory, adding and removing products, checkout validation, the order subtotal, and confirmation.
 2. Follow the run link in a QA verdict comment, or select **RFQA issue 4** in [GitHub Actions](https://github.com/nikshith98/autonomous-ui-testing-agent/actions/workflows/rfqa.yml).
 3. In the run summary, download the evidence artifact and extract the ZIP. Open the run folder's `report.json` for criterion results and `screenshots.md` for clickable before/after images and passing-step evidence. Screenshot indexes are available for runs made after screenshot capture was added.

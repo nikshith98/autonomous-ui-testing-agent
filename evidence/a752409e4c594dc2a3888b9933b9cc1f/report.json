@@ -1,0 +1,17 @@
+[
+  {
+    "criterion": "After adding \"Buy apples\", the Active filter shows \"Buy apples\".",
+    "passed": false,
+    "reason": "Navigation failed: ### Error\nError: Browser \"chrome-for-testing\" is not installed; expected executable at C:\\Users\\srsmu\\AppData\\Local\\ms-playwright\\chromium-1259\\chrome-win64\\chrome.exe. Run `npx @playwright/mcp install-browser chrome-for-testing` to install. Check Chromium and target availability."
+  },
+  {
+    "criterion": "After marking \"Buy apples\" complete, the Completed filter shows \"Buy apples\".",
+    "passed": false,
+    "reason": "Navigation failed: ### Error\nError: Browser \"chrome-for-testing\" is not installed; expected executable at C:\\Users\\srsmu\\AppData\\Local\\ms-playwright\\chromium-1259\\chrome-win64\\chrome.exe. Run `npx @playwright/mcp install-browser chrome-for-testing` to install. Check Chromium and target availability."
+  },
+  {
+    "criterion": "After switching back to Active, \"Buy apples\" is absent.",
+    "passed": false,
+    "reason": "Navigation failed: ### Error\nError: Browser \"chrome-for-testing\" is not installed; expected executable at C:\\Users\\srsmu\\AppData\\Local\\ms-playwright\\chromium-1259\\chrome-win64\\chrome.exe. Run `npx @playwright/mcp install-browser chrome-for-testing` to install. Check Chromium and target availability."
+  }
+]

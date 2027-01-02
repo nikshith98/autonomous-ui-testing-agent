@@ -1,0 +1,212 @@
+[
+  {
+    "criterion": "AC1: Trying to log in with both fields empty displays a username-required error and keeps the login form visible.",
+    "passed": true,
+    "reason": "The snapshot shows the error message 'Epic sadface: Username is required' at line 15 within the alert container (ref=e26) at line 13, and the URL remains https://www.saucedemo.com/ (line 2), confirming the login form is still visible.",
+    "quote": "      - alert [ref=e26]:\n        - text: \"Epic sadface: Username is required\"\n      - button \"Login\" [active] [ref=e15] [cursor=pointer]",
+    "snapshot": "evidence\\19b6926cc7f74d5498b938007d5b24dd\\1-2.txt",
+    "actions": [
+      {
+        "action": "click",
+        "args": {
+          "element": "button",
+          "target": "e15"
+        },
+        "outcome": "executed"
+      }
+    ]
+  },
+  {
+    "criterion": "AC2: Signing in with the public demo account opens the Products inventory and shows Sauce Labs Backpack and Sauce Labs Bike Light.",
+    "passed": true,
+    "reason": "The URL is correctly redirected to /inventory.html (line 2), and both 'Sauce Labs Backpack' (line 33) and 'Sauce Labs Bike Light' (line 44) are confirmed present in the product inventory list.",
+    "quote": "- Page URL: https://www.saucedemo.com/inventory.html\n        - generic [ref=e42]: Products\n                - generic [ref=e58]: Sauce Labs Backpack\n                - generic [ref=e70]: Sauce Labs Bike Light",
+    "snapshot": "evidence\\19b6926cc7f74d5498b938007d5b24dd\\2-4.txt",
+    "actions": [
+      {
+        "action": "type",
+        "args": {
+          "element": "input",
+          "target": "e11",
+          "text": "standard_user"
+        },
+        "outcome": "executed"
+      },
+      {
+        "action": "type",
+        "args": {
+          "element": "input",
+          "target": "e13",
+          "text": "secret_sauce"
+        },
+        "outcome": "executed"
+      },
+      {
+        "action": "click",
+        "args": {
+          "element": "button",
+          "target": "e15"
+        },
+        "outcome": "executed"
+      }
+    ]
+  },
+  {
+    "criterion": "AC3: Adding both products and opening the cart shows one Backpack and one Bike Light and a cart badge of 2.",
+    "passed": true,
+    "reason": "The cart page correctly displays one 'Sauce Labs Backpack' (lines 24-27) and one 'Sauce Labs Bike Light' (lines 33-36), and the cart icon badge (line 15-16) correctly shows '2'.",
+    "quote": "        - button \"Cart, 2 items\" [ref=e147]:\n          - generic [ref=e148]: \"2\"\n            - generic [ref=e157]: \"1\"\n                - generic [ref=e160]: Sauce Labs Backpack\n            - generic [ref=e166]: \"1\"\n                - generic [ref=e169]: Sauce Labs Bike Light",
+    "snapshot": "evidence\\19b6926cc7f74d5498b938007d5b24dd\\3-4.txt",
+    "actions": [
+      {
+        "action": "click",
+        "args": {
+          "element": "button",
+          "target": "e62"
+        },
+        "outcome": "executed"
+      },
+      {
+        "action": "click",
+        "args": {
+          "element": "button",
+          "target": "e74"
+        },
+        "outcome": "executed"
+      },
+      {
+        "action": "click",
+        "args": {
+          "element": "button",
+          "target": "e135"
+        },
+        "outcome": "executed"
+      }
+    ]
+  },
+  {
+    "criterion": "AC4: Removing the Bike Light leaves one Backpack in the cart, the Bike Light absent and the cart badge at 1.",
+    "passed": true,
+    "reason": "The snapshot confirms that the Sauce Labs Bike Light has been successfully removed, leaving only the Sauce Labs Backpack in the cart (lines 26-27), and the cart icon badge correctly displays '1' (lines 15-16).",
+    "quote": "        - button \"Cart, 1 items\" [ref=e186]:\n          - generic [ref=e148]: \"1\"\n              - button \"View details for Sauce Labs Backpack\" [ref=e159] [cursor=pointer]:\n                - generic [ref=e160]: Sauce Labs Backpack\n                - button \"Remove\" [ref=e164] [cursor=pointer]",
+    "snapshot": "evidence\\19b6926cc7f74d5498b938007d5b24dd\\4-2.txt",
+    "actions": [
+      {
+        "action": "click",
+        "args": {
+          "element": "button",
+          "target": "e173"
+        },
+        "outcome": "executed"
+      }
+    ]
+  },
+  {
+    "criterion": "AC5: Starting checkout and continuing with the information form empty displays a first-name-required error and keeps the form visible.",
+    "passed": true,
+    "reason": "The checkout form is still visible (ref=e203) and the error message 'Error: First Name is required' (ref=e231, e232) is displayed after the continue button was clicked.",
+    "quote": "      - form \"Checkout information\" [ref=e203]:\n          - alert [ref=e231]:\n            - text: \"Error: First Name is required\"",
+    "snapshot": "evidence\\19b6926cc7f74d5498b938007d5b24dd\\5-3.txt",
+    "actions": [
+      {
+        "action": "click",
+        "args": {
+          "element": "button",
+          "target": "e176"
+        },
+        "outcome": "executed"
+      },
+      {
+        "action": "click",
+        "args": {
+          "element": "button",
+          "target": "e214"
+        },
+        "outcome": "executed"
+      }
+    ]
+  },
+  {
+    "criterion": "AC6: Entering the supplied checkout details and continuing opens Checkout: Overview with only the Backpack and an item total of $29.99 before tax.",
+    "passed": false,
+    "reason": "Recovery exhausted: Error calling model 'gemini-3.1-flash-lite' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini. Inspect evidence\\19b6926cc7f74d5498b938007d5b24dd\\6-5.txt and verify the controls needed for: The page displays 'Checkout: Overview', lists only the 'Sauce Labs Backpack', and shows an Item total of $29.99.",
+    "quote": null,
+    "snapshot": "evidence\\19b6926cc7f74d5498b938007d5b24dd\\6-5.txt",
+    "actions": [
+      {
+        "outcome": "Error calling model 'gemini-3.1-flash-lite' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini",
+        "failed_action": null
+      },
+      {
+        "action": "type",
+        "args": {
+          "element": "textbox",
+          "target": "e206",
+          "text": "Alex"
+        },
+        "outcome": "executed"
+      },
+      {
+        "action": "type",
+        "args": {
+          "element": "textbox",
+          "target": "e208",
+          "text": "Tester"
+        },
+        "outcome": "executed"
+      },
+      {
+        "outcome": "Error calling model 'gemini-3.1-flash-lite' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini",
+        "failed_action": {
+          "action": "type",
+          "args": {
+            "element": "textbox",
+            "target": "e208",
+            "text": "Tester"
+          }
+        }
+      },
+      {
+        "outcome": "Error calling model 'gemini-3.1-flash-lite' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini",
+        "failed_action": null
+      }
+    ]
+  },
+  {
+    "criterion": "AC7: Finishing checkout shows the order confirmation and the Back Home button.",
+    "passed": false,
+    "reason": "Recovery exhausted: Error calling model 'gemini-3.1-flash-lite' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini. Inspect evidence\\19b6926cc7f74d5498b938007d5b24dd\\7-4.txt and verify the controls needed for: The page displays a 'Thank you for your order!' message and the 'Back Home' button is visible.",
+    "quote": null,
+    "snapshot": "evidence\\19b6926cc7f74d5498b938007d5b24dd\\7-4.txt",
+    "actions": [
+      {
+        "outcome": "Error calling model 'gemini-3.1-flash-lite' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini",
+        "failed_action": null
+      },
+      {
+        "action": "type",
+        "args": {
+          "element": "textbox \"Zip/Postal Code\"",
+          "target": "e210",
+          "text": "12345"
+        },
+        "outcome": "executed"
+      },
+      {
+        "outcome": "Error calling model 'gemini-3.1-flash-lite' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini",
+        "failed_action": {
+          "action": "type",
+          "args": {
+            "element": "textbox \"Zip/Postal Code\"",
+            "target": "e210",
+            "text": "12345"
+          }
+        }
+      },
+      {
+        "outcome": "Error calling model 'gemini-3.1-flash-lite' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini",
+        "failed_action": null
+      }
+    ]
+  }
+]

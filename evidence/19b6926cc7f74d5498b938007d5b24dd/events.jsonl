@@ -1,0 +1,62 @@
+{"time": "2027-01-01T06:30:15.774357+00:00", "event": "Started", "issue": "4", "target": "https://www.saucedemo.com/"}
+{"time": "2027-01-01T06:30:15.774357+00:00", "event": "Agent configured", "model": "gemini-3.1-flash-lite", "framework": "LangGraph", "browser": "Playwright MCP / Chromium"}
+{"time": "2027-01-01T06:30:20.089664+00:00", "event": "Reading issue"}
+{"time": "2027-01-01T06:30:23.210383+00:00", "event": "Planning"}
+{"time": "2027-01-01T06:30:28.889098+00:00", "event": "Plan ready", "steps": [{"criterion": "AC1: Trying to log in with both fields empty displays a username-required error and keeps the login form visible.", "procedure": "Navigate to https://www.saucedemo.com/, leave username and password fields empty, and click the Login button.", "expected": "The error message 'Epic sadface: Username is required' is displayed, and the browser remains on the login page."}, {"criterion": "AC2: Signing in with the public demo account opens the Products inventory and shows Sauce Labs Backpack and Sauce Labs Bike Light.", "procedure": "Enter standard_user as username and secret_sauce as password, then click the Login button.", "expected": "The URL changes to /inventory.html, and both 'Sauce Labs Backpack' and 'Sauce Labs Bike Light' are visible in the product list."}, {"criterion": "AC3: Adding both products and opening the cart shows one Backpack and one Bike Light and a cart badge of 2.", "procedure": "Click 'Add to cart' for both Sauce Labs Backpack and Sauce Labs Bike Light, then click the cart icon.", "expected": "The cart page displays one 'Sauce Labs Backpack' and one 'Sauce Labs Bike Light', and the cart icon badge displays '2'."}, {"criterion": "AC4: Removing the Bike Light leaves one Backpack in the cart, the Bike Light absent and the cart badge at 1.", "procedure": "Click the 'Remove' button next to the Sauce Labs Bike Light.", "expected": "The cart contains only the 'Sauce Labs Backpack', the 'Sauce Labs Bike Light' is removed, and the cart icon badge updates to '1'."}, {"criterion": "AC5: Starting checkout and continuing with the information form empty displays a first-name-required error and keeps the form visible.", "procedure": "Click the 'Checkout' button, then click the 'Continue' button without entering any information.", "expected": "The error message 'Error: First Name is required' is displayed, and the user remains on the checkout information form."}, {"criterion": "AC6: Entering the supplied checkout details and continuing opens Checkout: Overview with only the Backpack and an item total of $29.99 before tax.", "procedure": "Enter Alex in the First Name field, Tester in the Last Name field, and 10001 in the Zip/Postal Code field, then click 'Continue'.", "expected": "The page displays 'Checkout: Overview', lists only the 'Sauce Labs Backpack', and shows an Item total of $29.99."}, {"criterion": "AC7: Finishing checkout shows the order confirmation and the Back Home button.", "procedure": "Click the 'Finish' button.", "expected": "The page displays a 'Thank you for your order!' message and the 'Back Home' button is visible."}]}
+{"time": "2027-01-01T06:30:28.904915+00:00", "event": "Opening browser"}
+{"time": "2027-01-01T06:30:54.927117+00:00", "event": "Testing", "criterion": 1}
+{"time": "2027-01-01T06:30:55.074921+00:00", "event": "Snapshot", "criterion": 1, "file": "1-1.txt"}
+{"time": "2027-01-01T06:31:00.554096+00:00", "event": "Browser action", "criterion": 1, "action": "click", "element": "button"}
+{"time": "2027-01-01T06:31:01.409006+00:00", "event": "Snapshot", "criterion": 1, "file": "1-2.txt"}
+{"time": "2027-01-01T06:31:02.954989+00:00", "event": "Verdict", "criterion": 1, "passed": true, "reason": "The snapshot shows the error message 'Epic sadface: Username is required' at line 15 within the alert container (ref=e26) at line 13, and the URL remains https://www.saucedemo.com/ (line 2), confirming the login form is still visible."}
+{"time": "2027-01-01T06:31:02.954989+00:00", "event": "Testing", "criterion": 2}
+{"time": "2027-01-01T06:31:03.066505+00:00", "event": "Snapshot", "criterion": 2, "file": "2-1.txt"}
+{"time": "2027-01-01T06:31:03.858931+00:00", "event": "Browser action", "criterion": 2, "action": "type", "element": "input"}
+{"time": "2027-01-01T06:31:04.021766+00:00", "event": "Snapshot", "criterion": 2, "file": "2-2.txt"}
+{"time": "2027-01-01T06:31:04.890991+00:00", "event": "Browser action", "criterion": 2, "action": "type", "element": "input"}
+{"time": "2027-01-01T06:31:05.044654+00:00", "event": "Snapshot", "criterion": 2, "file": "2-3.txt"}
+{"time": "2027-01-01T06:31:05.665471+00:00", "event": "Browser action", "criterion": 2, "action": "click", "element": "button"}
+{"time": "2027-01-01T06:31:07.007434+00:00", "event": "Snapshot", "criterion": 2, "file": "2-4.txt"}
+{"time": "2027-01-01T06:31:08.782910+00:00", "event": "Verdict", "criterion": 2, "passed": true, "reason": "The URL is correctly redirected to /inventory.html (line 2), and both 'Sauce Labs Backpack' (line 33) and 'Sauce Labs Bike Light' (line 44) are confirmed present in the product inventory list."}
+{"time": "2027-01-01T06:31:08.782910+00:00", "event": "Testing", "criterion": 3}
+{"time": "2027-01-01T06:31:08.905861+00:00", "event": "Snapshot", "criterion": 3, "file": "3-1.txt"}
+{"time": "2027-01-01T06:31:09.784258+00:00", "event": "Browser action", "criterion": 3, "action": "click", "element": "button"}
+{"time": "2027-01-01T06:31:10.526962+00:00", "event": "Snapshot", "criterion": 3, "file": "3-2.txt"}
+{"time": "2027-01-01T06:31:11.294827+00:00", "event": "Browser action", "criterion": 3, "action": "click", "element": "button"}
+{"time": "2027-01-01T06:31:12.032718+00:00", "event": "Snapshot", "criterion": 3, "file": "3-3.txt"}
+{"time": "2027-01-01T06:31:12.925849+00:00", "event": "Browser action", "criterion": 3, "action": "click", "element": "button"}
+{"time": "2027-01-01T06:31:13.710721+00:00", "event": "Snapshot", "criterion": 3, "file": "3-4.txt"}
+{"time": "2027-01-01T06:31:15.495291+00:00", "event": "Verdict", "criterion": 3, "passed": true, "reason": "The cart page correctly displays one 'Sauce Labs Backpack' (lines 24-27) and one 'Sauce Labs Bike Light' (lines 33-36), and the cart icon badge (line 15-16) correctly shows '2'."}
+{"time": "2027-01-01T06:31:15.498184+00:00", "event": "Testing", "criterion": 4}
+{"time": "2027-01-01T06:31:15.603825+00:00", "event": "Snapshot", "criterion": 4, "file": "4-1.txt"}
+{"time": "2027-01-01T06:31:16.318486+00:00", "event": "Browser action", "criterion": 4, "action": "click", "element": "button"}
+{"time": "2027-01-01T06:31:17.009135+00:00", "event": "Snapshot", "criterion": 4, "file": "4-2.txt"}
+{"time": "2027-01-01T06:31:18.600991+00:00", "event": "Verdict", "criterion": 4, "passed": true, "reason": "The snapshot confirms that the Sauce Labs Bike Light has been successfully removed, leaving only the Sauce Labs Backpack in the cart (lines 26-27), and the cart icon badge correctly displays '1' (lines 15-16)."}
+{"time": "2027-01-01T06:31:18.600991+00:00", "event": "Testing", "criterion": 5}
+{"time": "2027-01-01T06:31:18.709443+00:00", "event": "Snapshot", "criterion": 5, "file": "5-1.txt"}
+{"time": "2027-01-01T06:31:19.237174+00:00", "event": "Browser action", "criterion": 5, "action": "click", "element": "button"}
+{"time": "2027-01-01T06:31:19.951657+00:00", "event": "Snapshot", "criterion": 5, "file": "5-2.txt"}
+{"time": "2027-01-01T06:31:20.463626+00:00", "event": "Browser action", "criterion": 5, "action": "click", "element": "button"}
+{"time": "2027-01-01T06:31:21.144702+00:00", "event": "Snapshot", "criterion": 5, "file": "5-3.txt"}
+{"time": "2027-01-01T06:31:22.865508+00:00", "event": "Verdict", "criterion": 5, "passed": true, "reason": "The checkout form is still visible (ref=e203) and the error message 'Error: First Name is required' (ref=e231, e232) is displayed after the continue button was clicked."}
+{"time": "2027-01-01T06:31:22.869555+00:00", "event": "Testing", "criterion": 6}
+{"time": "2027-01-01T06:31:22.974394+00:00", "event": "Snapshot", "criterion": 6, "file": "6-1.txt"}
+{"time": "2027-01-01T06:31:23.150300+00:00", "event": "Retry", "criterion": 6, "attempt": 1}
+{"time": "2027-01-01T06:31:23.257123+00:00", "event": "Snapshot", "criterion": 6, "file": "6-2.txt"}
+{"time": "2027-01-01T06:31:23.960767+00:00", "event": "Browser action", "criterion": 6, "action": "type", "element": "textbox"}
+{"time": "2027-01-01T06:31:24.088197+00:00", "event": "Snapshot", "criterion": 6, "file": "6-3.txt"}
+{"time": "2027-01-01T06:31:24.683402+00:00", "event": "Browser action", "criterion": 6, "action": "type", "element": "textbox"}
+{"time": "2027-01-01T06:31:24.812586+00:00", "event": "Snapshot", "criterion": 6, "file": "6-4.txt"}
+{"time": "2027-01-01T06:31:24.979033+00:00", "event": "Retry", "criterion": 6, "attempt": 2}
+{"time": "2027-01-01T06:31:25.091125+00:00", "event": "Snapshot", "criterion": 6, "file": "6-5.txt"}
+{"time": "2027-01-01T06:31:25.277223+00:00", "event": "Verdict", "criterion": 6, "passed": false, "reason": "Recovery exhausted: Error calling model 'gemini-3.1-flash-lite' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini. Inspect evidence\\19b6926cc7f74d5498b938007d5b24dd\\6-5.txt and verify the controls needed for: The page displays 'Checkout: Overview', lists only the 'Sauce Labs Backpack', and shows an Item total of $29.99."}
+{"time": "2027-01-01T06:31:25.282630+00:00", "event": "Testing", "criterion": 7}
+{"time": "2027-01-01T06:31:25.390886+00:00", "event": "Snapshot", "criterion": 7, "file": "7-1.txt"}
+{"time": "2027-01-01T06:31:25.578979+00:00", "event": "Retry", "criterion": 7, "attempt": 1}
+{"time": "2027-01-01T06:31:25.695054+00:00", "event": "Snapshot", "criterion": 7, "file": "7-2.txt"}
+{"time": "2027-01-01T06:31:26.261096+00:00", "event": "Browser action", "criterion": 7, "action": "type", "element": "textbox \"Zip/Postal Code\""}
+{"time": "2027-01-01T06:31:26.428215+00:00", "event": "Snapshot", "criterion": 7, "file": "7-3.txt"}
+{"time": "2027-01-01T06:31:26.597544+00:00", "event": "Retry", "criterion": 7, "attempt": 2}
+{"time": "2027-01-01T06:31:26.751085+00:00", "event": "Snapshot", "criterion": 7, "file": "7-4.txt"}
+{"time": "2027-01-01T06:31:26.910317+00:00", "event": "Verdict", "criterion": 7, "passed": false, "reason": "Recovery exhausted: Error calling model 'gemini-3.1-flash-lite' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini. Inspect evidence\\19b6926cc7f74d5498b938007d5b24dd\\7-4.txt and verify the controls needed for: The page displays a 'Thank you for your order!' message and the 'Back Home' button is visible."}
+{"time": "2027-01-01T06:31:27.398739+00:00", "event": "Finished", "passed": false}

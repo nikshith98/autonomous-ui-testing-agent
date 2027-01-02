@@ -1,0 +1,157 @@
+[
+  {
+    "criterion": "After adding \"Buy apples\", the Active filter shows \"Buy apples\".",
+    "passed": false,
+    "reason": "Recovery exhausted: ### Error\nInvalid arguments for tool \"browser_type\":\n\u2716 Invalid input: expected string, received undefined\n  \u2192 at target. Inspect evidence\\c5aa551eed9441089c4526670b9af964\\1-3.txt and verify the controls needed for: The task \"Buy apples\" appears in the task list.",
+    "quote": null,
+    "snapshot": "evidence\\c5aa551eed9441089c4526670b9af964\\1-3.txt",
+    "actions": [
+      {
+        "action": "type",
+        "args": {
+          "element": "textbox",
+          "ref": "e8",
+          "text": "Buy apples"
+        },
+        "outcome": "pending"
+      },
+      {
+        "outcome": "### Error\nInvalid arguments for tool \"browser_type\":\n\u2716 Invalid input: expected string, received undefined\n  \u2192 at target",
+        "failed_action": {
+          "action": "type",
+          "args": {
+            "element": "textbox",
+            "ref": "e8",
+            "text": "Buy apples"
+          }
+        }
+      },
+      {
+        "outcome": "Same failed action proposed again",
+        "failed_action": null
+      },
+      {
+        "action": "type",
+        "args": {
+          "element": "textbox",
+          "ref": "e8",
+          "text": "Buy apples"
+        },
+        "outcome": "pending"
+      },
+      {
+        "outcome": "### Error\nInvalid arguments for tool \"browser_type\":\n\u2716 Invalid input: expected string, received undefined\n  \u2192 at target",
+        "failed_action": {
+          "action": "type",
+          "args": {
+            "element": "textbox",
+            "ref": "e8",
+            "text": "Buy apples"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "criterion": "After marking \"Buy apples\" complete, the Completed filter shows \"Buy apples\".",
+    "passed": false,
+    "reason": "Recovery exhausted: ### Error\nInvalid arguments for tool \"browser_type\":\n\u2716 Invalid input: expected string, received undefined\n  \u2192 at target. Inspect evidence\\c5aa551eed9441089c4526670b9af964\\2-3.txt and verify the controls needed for: The task \"Buy apples\" appears in the task list under the Completed filter.",
+    "quote": null,
+    "snapshot": "evidence\\c5aa551eed9441089c4526670b9af964\\2-3.txt",
+    "actions": [
+      {
+        "action": "type",
+        "args": {
+          "element": "textbox",
+          "ref": "e8",
+          "text": "Buy apples"
+        },
+        "outcome": "pending"
+      },
+      {
+        "outcome": "### Error\nInvalid arguments for tool \"browser_type\":\n\u2716 Invalid input: expected string, received undefined\n  \u2192 at target",
+        "failed_action": {
+          "action": "type",
+          "args": {
+            "element": "textbox",
+            "ref": "e8",
+            "text": "Buy apples"
+          }
+        }
+      },
+      {
+        "outcome": "Same failed action proposed again",
+        "failed_action": null
+      },
+      {
+        "action": "type",
+        "args": {
+          "element": "textbox",
+          "ref": "e8",
+          "text": "Buy apples"
+        },
+        "outcome": "pending"
+      },
+      {
+        "outcome": "### Error\nInvalid arguments for tool \"browser_type\":\n\u2716 Invalid input: expected string, received undefined\n  \u2192 at target",
+        "failed_action": {
+          "action": "type",
+          "args": {
+            "element": "textbox",
+            "ref": "e8",
+            "text": "Buy apples"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "criterion": "After switching back to Active, \"Buy apples\" is absent.",
+    "passed": false,
+    "reason": "Recovery exhausted: ### Error\nInvalid arguments for tool \"browser_click\":\n\u2716 Invalid input: expected string, received undefined\n  \u2192 at target. Inspect evidence\\c5aa551eed9441089c4526670b9af964\\3-3.txt and verify the controls needed for: The task list is empty or does not contain \"Buy apples\".",
+    "quote": null,
+    "snapshot": "evidence\\c5aa551eed9441089c4526670b9af964\\3-3.txt",
+    "actions": [
+      {
+        "action": "click",
+        "args": {
+          "element": "link \"Active\"",
+          "ref": "e1"
+        },
+        "outcome": "pending"
+      },
+      {
+        "outcome": "### Error\nInvalid arguments for tool \"browser_click\":\n\u2716 Invalid input: expected string, received undefined\n  \u2192 at target",
+        "failed_action": {
+          "action": "click",
+          "args": {
+            "element": "link \"Active\"",
+            "ref": "e1"
+          }
+        }
+      },
+      {
+        "outcome": "Same failed action proposed again",
+        "failed_action": null
+      },
+      {
+        "action": "click",
+        "args": {
+          "element": "link \"Active\"",
+          "ref": "e1"
+        },
+        "outcome": "pending"
+      },
+      {
+        "outcome": "### Error\nInvalid arguments for tool \"browser_click\":\n\u2716 Invalid input: expected string, received undefined\n  \u2192 at target",
+        "failed_action": {
+          "action": "click",
+          "args": {
+            "element": "link \"Active\"",
+            "ref": "e1"
+          }
+        }
+      }
+    ]
+  }
+]

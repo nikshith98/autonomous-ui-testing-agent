@@ -1,0 +1,36 @@
+### Page
+- Page URL: https://www.saucedemo.com/checkout-complete.html
+- Page Title: Swag Labs
+- Console: 8 errors, 0 warnings
+### Snapshot r16
+```yaml
+- generic [ref=e286]:
+  - generic [ref=e287]:
+    - banner [ref=e288]:
+      - generic [ref=e289]:
+        - generic [ref=e290]:
+          - button "Open Menu" [ref=e291] [cursor=pointer]
+          - img "Open Menu" [ref=e292]
+        - generic [ref=e293]: Swag Labs
+        - button "Cart, empty" [ref=e296]
+      - generic [ref=e297]: "Checkout: Complete!"
+    - main [ref=e299]:
+      - img "Pony Express" [ref=e300]
+      - heading "Thank you for your order!" [level=2] [ref=e301]
+      - generic [ref=e302]: Your order has been dispatched, and will arrive just as fast as the pony can get there!
+      - generic [ref=e303]:
+        - button "Back Home" [ref=e304] [cursor=pointer]
+        - button "Generate PDF order" [ref=e305] [cursor=pointer]
+  - contentinfo [ref=e306]:
+    - list [ref=e307]:
+      - listitem [ref=e308]:
+        - link "X" [ref=e309] [cursor=pointer]:
+          - /url: https://x.com/saucelabs
+      - listitem [ref=e310]:
+        - link "Facebook" [ref=e311] [cursor=pointer]:
+          - /url: https://www.facebook.com/saucelabs
+      - listitem [ref=e312]:
+        - link "LinkedIn" [ref=e313] [cursor=pointer]:
+          - /url: https://www.linkedin.com/company/sauce-labs/
+    - generic [ref=e314]: © 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy
+```

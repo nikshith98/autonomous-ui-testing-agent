@@ -1,0 +1,39 @@
+### Page
+- Page URL: https://www.saucedemo.com/checkout-step-one.html
+- Page Title: Swag Labs
+- Console: 8 errors, 0 warnings
+### Snapshot r10
+```yaml
+- generic [ref=e187]:
+  - generic [ref=e188]:
+    - banner [ref=e189]:
+      - generic [ref=e190]:
+        - generic [ref=e191]:
+          - button "Open Menu" [ref=e192] [cursor=pointer]
+          - img "Open Menu" [ref=e193]
+        - generic [ref=e194]: Swag Labs
+        - button "Cart, 1 items" [ref=e197]:
+          - generic [ref=e198]: "1"
+      - generic [ref=e199]: "Checkout: Your Information"
+    - main [ref=e201]:
+      - form "Checkout information" [ref=e203]:
+        - generic [ref=e204]:
+          - textbox "First Name" [ref=e206]
+          - textbox "Last Name" [ref=e208]
+          - textbox "Zip/Postal Code" [ref=e210]
+        - generic [ref=e212]:
+          - button "Cancel" [ref=e213] [cursor=pointer]
+          - button "Continue" [ref=e214] [cursor=pointer]
+  - contentinfo [ref=e215]:
+    - list [ref=e216]:
+      - listitem [ref=e217]:
+        - link "X" [ref=e218] [cursor=pointer]:
+          - /url: https://x.com/saucelabs
+      - listitem [ref=e219]:
+        - link "Facebook" [ref=e220] [cursor=pointer]:
+          - /url: https://www.facebook.com/saucelabs
+      - listitem [ref=e221]:
+        - link "LinkedIn" [ref=e222] [cursor=pointer]:
+          - /url: https://www.linkedin.com/company/sauce-labs/
+    - generic [ref=e223]: © 2027 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy
+```

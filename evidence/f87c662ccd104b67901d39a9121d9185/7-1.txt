@@ -1,0 +1,54 @@
+### Page
+- Page URL: https://www.saucedemo.com/checkout-step-two.html
+- Page Title: Swag Labs
+- Console: 8 errors, 0 warnings
+### Snapshot r15
+```yaml
+- generic [ref=e238]:
+  - generic [ref=e239]:
+    - banner [ref=e240]:
+      - generic [ref=e241]:
+        - generic [ref=e242]:
+          - button "Open Menu" [ref=e243] [cursor=pointer]
+          - img "Open Menu" [ref=e244]
+        - generic [ref=e245]: Swag Labs
+        - button "Cart, 1 items" [ref=e248]:
+          - generic [ref=e249]: "1"
+      - generic [ref=e250]: "Checkout: Overview"
+    - main [ref=e252]:
+      - generic [ref=e253]:
+        - generic [ref=e254]:
+          - generic [ref=e255]: QTY
+          - generic [ref=e256]: Description
+          - generic [ref=e257]:
+            - generic [ref=e258]: "1"
+            - generic [ref=e259]:
+              - button "View details for Sauce Labs Backpack" [ref=e260] [cursor=pointer]:
+                - generic [ref=e261]: Sauce Labs Backpack
+              - generic [ref=e262]: carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection.
+              - generic [ref=e263]: $29.99
+        - generic [ref=e265]:
+          - generic [ref=e266]: "Payment Information:"
+          - generic [ref=e267]: "SauceCard #31337"
+          - generic [ref=e268]: "Shipping Information:"
+          - generic [ref=e269]: Free Pony Express Delivery!
+          - generic [ref=e270]: Price Total
+          - generic [ref=e271]: "Item total: $29.99"
+          - generic [ref=e272]: "Tax: $2.40"
+          - generic [ref=e273]: "Total: $32.39"
+          - generic [ref=e274]:
+            - button "Cancel" [ref=e275] [cursor=pointer]
+            - button "Finish" [ref=e276] [cursor=pointer]
+  - contentinfo [ref=e277]:
+    - list [ref=e278]:
+      - listitem [ref=e279]:
+        - link "X" [ref=e280] [cursor=pointer]:
+          - /url: https://x.com/saucelabs
+      - listitem [ref=e281]:
+        - link "Facebook" [ref=e282] [cursor=pointer]:
+          - /url: https://www.facebook.com/saucelabs
+      - listitem [ref=e283]:
+        - link "LinkedIn" [ref=e284] [cursor=pointer]:
+          - /url: https://www.linkedin.com/company/sauce-labs/
+    - generic [ref=e285]: © 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy
+```

@@ -1,0 +1,4 @@
+{"time": "2027-01-01T06:29:30.402173+00:00", "event": "Started", "issue": "4", "target": "https://www.saucedemo.com/"}
+{"time": "2027-01-01T06:29:30.405410+00:00", "event": "Agent configured", "model": "gemini-3.1-flash-lite", "framework": "LangGraph", "browser": "Playwright MCP / Chromium"}
+{"time": "2027-01-01T06:29:34.186496+00:00", "event": "Reading issue"}
+{"time": "2027-01-01T06:29:36.179720+00:00", "event": "Stopped", "error": "ExceptionGroup"}
