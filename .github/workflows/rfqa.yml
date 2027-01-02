@@ -64,6 +64,6 @@ jobs:
           ISSUE: ${{ github.event.issue.number }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          python3 scripts/issue_verdict.py > verdict.md
+          python3 -m scripts.issue_verdict > verdict.md
           cat verdict.md >> "$GITHUB_STEP_SUMMARY"
           gh issue comment "$ISSUE" --body-file verdict.md

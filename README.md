@@ -16,7 +16,7 @@ For example, review **AC4** by comparing the cart immediately before and after r
 
 Set the repository Actions secret `GOOGLE_API_KEY` under **Settings → Secrets and variables → Actions**. Create an issue using the [sample user story and acceptance criteria](issue.md), then add the **RFQA** or **Ready for QA** label. The label event selects the issue automatically. To trigger it again, remove and reapply the label.
 
-GitHub Actions runs Chromium headlessly, uploads evidence and comments on the issue. A completed report lists each criterion as pass or fail. If execution stops before a report exists, the comment says **Blocked** and links to the logs.
+GitHub Actions runs Chromium headlessly, uploads evidence and comments on the issue. A completed report lists each criterion as pass, fail or blocked. If execution stops before a report exists, the comment says **Blocked** and links to the logs.
 
 ## Watch the browser locally
 
@@ -65,7 +65,7 @@ Open the [local dashboard](http://127.0.0.1:8501), click **Refresh run list**, a
 
 LangGraph coordinates issue ingestion, planning and execution. Gemini chooses actions using the current accessibility tree. Playwright MCP clicks or types using the element's current reference. A separate verification call checks the expected result against numbered snapshot lines. Each criterion allows 14 decision iterations and up to two recovery attempts.
 
-When reviewing a failure, check the reason before attributing it to SauceDemo. A Gemini quota error (`429 RESOURCE_EXHAUSTED`) can exhaust retries and produce a failed criterion even though the application behavior remains unverified.
+When reviewing a failure, check the reason before attributing it to SauceDemo. A Gemini quota error (`429 RESOURCE_EXHAUSTED`) blocks the current criterion and skips remaining criteria with a Blocked verdict. Earlier results are preserved. Wait for available quota and rerun the issue.
 
 ## Windows startup errors
 

@@ -4,6 +4,7 @@ from datetime import datetime
 from pathlib import Path
 
 import streamlit as st
+from scripts import verdict_status as verdict
 
 ROOT = Path(__file__).resolve().parent / "evidence"
 st.set_page_config(page_title="QA Observatory", page_icon="◎", layout="wide")
@@ -48,14 +49,17 @@ def panel():
     plan = next((e["steps"] for e in events if e["event"] == "Plan ready"), [])
     last = events[-1] if events else {}
     live_results = [e for e in events if e["event"] == "Verdict"]
-    completed = len(report or live_results)
+    completed = sum(verdict.status(r) != "Blocked" for r in (report or live_results))
     passed = sum(bool(r["passed"]) for r in (report or live_results))
-    status = ("Passed" if passed == completed else "Failed") if report else last.get("event", "Awaiting evidence")
+    status = verdict.overall(report) if report else last.get("event", "Awaiting evidence")
     st.caption("QA OBSERVATORY  /  RUN " + folder.name[:12].upper())
     st.title(tab)
+    if (folder / "blocked.txt").is_file():
+        status = "Blocked"
+        st.warning((folder / "blocked.txt").read_text(encoding="utf-8"))
     st.caption(f"Issue {start.get('issue', 'unrecorded')}  ·  {status}  ·  {start.get('target', 'Target unrecorded')}")
-    rows = [dict(criterion=r["criterion"], verdict="Pass" if r["passed"] else "Fail",
-                 reason=r["reason"]) for r in report]
+    rows = [dict(criterion=r["criterion"], verdict=verdict.status(r),
+                 reason=verdict.reason(r)) for r in report]
     if tab in ("Overview", "Performance"):
         elapsed = None
         if start and last:
@@ -118,7 +122,7 @@ def panel():
                     st.text("Procedure: " + step["procedure"])
                     st.text("Expected: " + step["expected"])
                 if result:
-                    st.text(("PASS" if result["passed"] else "FAIL") + " · " + result["reason"])
+                    st.text(verdict.status(result).upper() + " · " + verdict.reason(result))
                     if result.get("quote"):
                         st.code(result["quote"], language=None)
                 paths = sorted(folder.glob(f"{i+1}-*.txt"), key=lambda p: int(p.stem.split("-")[-1]))
